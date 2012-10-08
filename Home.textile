@@ -16,10 +16,36 @@ You will probably want to add your Linux user to the `i2c` group so that you can
 
 h3. Wiring
 
-You will need to power the MinIMU-9 and connect it to the I²C bus of your board.
+You will need to power the MinIMU-9 and connect it to the I²C bus of your board.  The correct connections for the Raspberry Pi are listed below:
 
-|_. Raspberry Pi |_. MinIMU-9 |
+|_. Raspberry Pi pin |_. MinIMU-9 pin |
 | GND          |     GND |
 | 3V3 Power    |     3V  |
 | GPIO 0 (SDA) |     SDA |
 | GPIO 1 (SCL) |     SCL |
+
+h3. Installing minimu9-ahrs
+
+If you are using Debian or some other distribution that allows you to install `.deb` package files, I recommend installing *minimu9-ahrs* using the Debian package.  You can find the latest Debian package at "http://www.davidegrayson.com/minimu9-ahrs/debian/":http://www.davidegrayson.com/minimu9-ahrs/debian/ .  Copy the URL of the latest `.deb` file then use the `wget` utility to fetch it from the web onto your Linux board.  Then use `dpkg -i` to install it.  For example, you could run the following commands to install  a hypothetical version `VERSION`:
+
+<pre><code>wget http://www.davidegrayson.com/minimu9-ahrs/debian/minimu9-ahrs_VERSION_armel.deb
+dpkg -i minimu9-ahrs_VERSION_armel.deb</code></pre>
+
+Alternatively, you can install the program from source.  Please see README.txt in the source code repository for help.
+
+h3. Looking at raw values
+
+As a first test, you should look at the raw readings from the sensors on your IMU to make sure it is OK.  Run `minimu9-ahrs --mode raw`.  The output should look something like this:
+
+<pre>
+   -138     129    -416      112      -8     228      -50      14       9
+   -138     129    -419      120      -4     232      -49      20      18
+   -138     129    -419      116     -12     228      -51      15       8
+   -138     129    -419      116     -12     228      -50      21      17
+   -137     130    -421      116      -8     232      -51      22      11
+   -137     130    -421      120     -12     220      -56      20      14
+</pre>
+
+This output consists of three vectors.  From left to right they are the raw magnetometer reading, the raw accelerometer reading, and the raw gyro reading.  Each vector consists of three integers, in X-Y-Z order.  You should turn the device and make sure that the raw readings change correspondingly.  For example, when the X axis of the board is pointing straight up, the acceleromter's X reading (the 4th number on each line) should be positive and the other two components of the acceleration should be close to zero.
+
+*Yes, there will be noise in all the readings, even if your IMU is not moving at all.*  That is totally normal for almost any kind of sensor.
