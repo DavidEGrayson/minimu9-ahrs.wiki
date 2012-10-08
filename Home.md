@@ -1,1 +1,1 @@
-Welcome to the minimu9-ahrs wiki!
+**minimu9-ahrs** is a Linux program for reading data from the [Pololu MinIMU-9](http://www.pololu.com/catalog/product/1268) (all versions) over I<sup>2</sup>C.
