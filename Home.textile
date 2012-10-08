@@ -16,8 +16,10 @@ You will probably want to add your Linux user to the `i2c` group so that you can
 
 ### Wiring
 
-Raspberry Pi     MinIMU-9
-GND              GND
-3V3 Power        3V
-GPIO 0 (SDA)     SDA
-GPIO 1 (SCL)     SCL
+You will need to power the MinIMU-9 and connect it to the I²C bus of your board.
+
+| Raspberry Pi |    MinIMU-9
+| GND          |    GND
+| 3V3 Power    |    3V
+| GPIO 0 (SDA) |    SDA
+| GPIO 1 (SCL) |    SCL
