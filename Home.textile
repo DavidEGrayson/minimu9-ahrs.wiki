@@ -14,12 +14,12 @@ h3. Device permissions
 
 You will probably want to add your Linux user to the `i2c` group so that you can access the `i2c` bus without being root.  The command to do this is `usermod -a -G i2c david` where `david` is the name of the user.  You will probably have to log in again after making that change.  If you get an error about permission being denied, double check that you have done this step correctly.
 
-### Wiring
+h3. Wiring
 
 You will need to power the MinIMU-9 and connect it to the I²C bus of your board.
 
-| Raspberry Pi |    MinIMU-9
-| GND          |    GND
-| 3V3 Power    |    3V
-| GPIO 0 (SDA) |    SDA
-| GPIO 1 (SCL) |    SCL
+|_. Raspberry Pi |_. MinIMU-9 |
+| GND          |     GND |
+| 3V3 Power    |     3V  |
+| GPIO 0 (SDA) |     SDA |
+| GPIO 1 (SCL) |     SCL |
