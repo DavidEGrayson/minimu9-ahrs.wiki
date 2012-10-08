@@ -13,7 +13,7 @@ h2. Getting started
 
 h3. Enabling I²C
 
-First, you need to make sure your system supports I²C.  Try typing @ls /dev/i2c*@: if you don't see a device there named @/dev/i2c-0@ then you I²C is not enabled properly.
+First, you need to make sure your system supports I²C.  Try typing @ls /dev/i2c*@: if you don't see a device there named @/dev/i2c-0@ then your I²C is not enabled properly.
 
 On a *Raspberry Pi running Debian*, the I²C support is provided by a module named @i2c_dev@.  If this module is available, you can load it into the kernel by running @sudo modprobe i2c_dev@.  Once you get this working, you will probably want this module to load automatically on boot, so you will need to add it to the list in @/etc/modules@.
 
