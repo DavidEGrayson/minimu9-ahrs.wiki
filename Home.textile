@@ -2,7 +2,7 @@
 
 h2. Getting started for experts
 
-In case you are an embedded Linux expert, the only getting-started instructions you will need are:
+If you are an embedded Linux expert, the only getting-started instructions you will need are:
 
 * Make @/dev/i2c-0@ available.
 * Power the MinIMU-9 and hook it up to your board.
