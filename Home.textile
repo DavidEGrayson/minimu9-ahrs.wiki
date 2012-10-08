@@ -1,5 +1,14 @@
 *minimu9-ahrs* is a program for reading data from the "Pololu MinIMU-9":http://www.pololu.com/catalog/product/1268 (all versions) over I²C.  It can output the raw sensor data from the magnetometor, accelerometer, or it can use that raw data to compute the orientation of the IMU.  This program was designed and tested on the "Raspberry Pi":http://www.raspberrypi.org, but it will probably work on any embedded Linux board that supports I²C with a device named `/dev/i2c-0`.  A Debian package is available for easy installation and the "minimu9-ahrs source code":https://github.com/DavidEGrayson/minimu9-ahrs is on github.
 
+h2. Getting Started for experts
+
+In case you are an embedded Linux, the only getting-started instructions you will need are:
+
+* Make `/dev/i2c-0` available.
+* Power the MinIMU-9 and hook it up to your board.
+* Install the latest "minimu9-ahrs Debian package":http://www.davidegrayson.com/minimu9-ahrs/debian/ or compile minimu9-ahrs from source.
+* Calibrate the magnetometer by running `minimu9-ahrs-calibrate` and turning the board in all directions.
+
 h2. Getting Started
 
 h3. Enabling I²C
@@ -49,3 +58,15 @@ As a first test, you should look at the raw readings from the sensors on your IM
 This output consists of three vectors.  From left to right they are the raw magnetometer reading, the raw accelerometer reading, and the raw gyro reading.  Each vector consists of three integers, in X-Y-Z order.  You should turn the device and make sure that the raw readings change correspondingly.  For example, when the X axis of the board is pointing straight up, the acceleromter's X reading (the 4th number on each line) should be positive and the other two components of the acceleration should be close to zero.
 
 *Yes, there will be noise in all the readings, even if your IMU is not moving at all.*  That is totally normal for almost any kind of sensor.
+
+h3. Calibrating the magnetometer
+
+The magnetometer will need to be calibrated to create a mapping from the ellipsoid shape of raw readings to the unit sphere shape that we want the scaled readings to have.  The calibration feature for the minimu9-ahrs assumes that the shape of the raw readings will be an ellipsoid that is offset from the origin and streatched along the X, Y, and Z axes.  It cannot handle a rotated ellipsoid.  It is interesting to run `minimu9-ahrs --mode raw > output.tsv` while moving the magnetometer and then make some scatter plots of the raw magnetometer readings to see what shape the readings have.
+
+The calibration is done with a 4-line shell script and a Python script.  You will need to have Python installed.  I have only tested the script with Python 2; if you have to use Python 3 it should be easy to make it work with both and you should send me a copy of the improved script.
+
+To calibrate, run `minimu9-ahrs-calirbate` and follow the on-screen instructions when they tell you to start rotating the IMU through as many different orientations as possible.  Once the data is done being read, you can stop rotating the IMU and relax for a few minutes while the Python script figures out the optimal calibration.  The calibration will be written to the file `~/.minimu9-ahrs-cal`.
+
+The calibration file `~/.minimu9-ahrs-cal` is simply a one-line file with 6 numbers separated by spaces: minimum x, maximum x, minimum y, maximum y, minimum z, maximum z.  These numbers specify the linear mapping from the raw ellipsoid to the unit sphere.  For example, if "minimum x" is -414, it means that a magnetometer reading of -414 on the X axis will get mapped to -1.0. when the readings are scaled.
+
+h3. 
