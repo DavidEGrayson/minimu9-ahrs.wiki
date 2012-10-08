@@ -67,7 +67,7 @@ The calibration is done with a shell script that pipes raw sensor readings from 
 
 To calibrate, run @minimu9-ahrs-calirbate@ and follow the on-screen instructions when they tell you to start rotating the IMU through as many different orientations as possible.  Once the data is done being read, you can stop rotating the IMU and relax for a few minutes while the Python script figures out the optimal calibration.  The calibration will be written to the file @~/.minimu9-ahrs-cal@.
 
-The calibration file @~/.minimu9-ahrs-cal@ is simply a one-line file with 6 numbers separated by spaces: minimum x, maximum x, minimum y, maximum y, minimum z, maximum z.  These numbers specify the linear mapping from the raw ellipsoid to the unit sphere.  For example, if "minimum x" is -414, it means that a magnetometer reading of -414 on the X axis will get mapped to -1.0. when the readings are scaled.
+The calibration file @~/.minimu9-ahrs-cal@ is simply a one-line file with 6 numbers separated by spaces: minimum x, maximum x, minimum y, maximum y, minimum z, maximum z.  These numbers specify the linear mapping from the raw ellipsoid to the unit sphere.  For example, if "minimum x" is -414, it means that a magnetometer reading of -414 on the X axis will get mapped to -1.0 when the readings are scaled.
 
 h3. Looking at Euler angles
 
