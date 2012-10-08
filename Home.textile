@@ -1,27 +1,27 @@
-*minimu9-ahrs* is a program for reading data from the "Pololu MinIMU-9":http://www.pololu.com/catalog/product/1268 (all versions) over I²C.  It can output the raw sensor data from the magnetometor, accelerometer, or it can use that raw data to compute the orientation of the IMU.  This program was designed and tested on the "Raspberry Pi":http://www.raspberrypi.org, but it will probably work on any embedded Linux board that supports I²C with a device named `/dev/i2c-0`.  A Debian package is available for easy installation and the "minimu9-ahrs source code":https://github.com/DavidEGrayson/minimu9-ahrs is on github.
+*minimu9-ahrs* is a program for reading data from the "Pololu MinIMU-9":http://www.pololu.com/catalog/product/1268 (all versions) over I²C.  It can output the raw sensor data from the magnetometor, accelerometer, or it can use that raw data to compute the orientation of the IMU.  This program was designed and tested on the "Raspberry Pi":http://www.raspberrypi.org, but it will probably work on any embedded Linux board that supports I²C with a device named @/dev/i2c-0@.  A Debian package is available for easy installation and the "minimu9-ahrs source code":https://github.com/DavidEGrayson/minimu9-ahrs is on github.
 
 h2. Getting Started for experts
 
 In case you are an embedded Linux, the only getting-started instructions you will need are:
 
-* Make `/dev/i2c-0` available.
+* Make @/dev/i2c-0@ available.
 * Power the MinIMU-9 and hook it up to your board.
 * Install the latest "minimu9-ahrs Debian package":http://www.davidegrayson.com/minimu9-ahrs/debian/ or compile minimu9-ahrs from source.
-* Calibrate the magnetometer by running `minimu9-ahrs-calibrate` and turning the board in all directions.
+* Calibrate the magnetometer by running @minimu9-ahrs-calibrate@ and turning the board in all directions.
 
 h2. Getting Started
 
 h3. Enabling I²C
 
-First, you need to make sure your system supports I²C.  Try typing `ls /dev/i2c*`: if you don't see a device there named `/dev/i2c-0` then you I²C is not enabled properly.
+First, you need to make sure your system supports I²C.  Try typing @ls /dev/i2c*@: if you don't see a device there named @/dev/i2c-0@ then you I²C is not enabled properly.
 
-On a *Raspberry Pi running Debian*, the I²C support is provided by a module named `i2c_dev`.  If this module is available, you can load it into the kernel by running `sudo modprobe i2c_dev`.  Once you get this working, you will probably want this module to load automatically on boot, so you will need to add it to the list in `/etc/modules`.
+On a *Raspberry Pi running Debian*, the I²C support is provided by a module named @i2c_dev@.  If this module is available, you can load it into the kernel by running @sudo modprobe i2c_dev@.  Once you get this working, you will probably want this module to load automatically on boot, so you will need to add it to the list in @/etc/modules@.
 
 If this information doesn't work for you, please search Google for tips about how to enable I²C for your particular board and your particular Linux distribution.  When you find the answer, please add information to this wiki page to help other people in your situation.
 
 h3. Device permissions
 
-You will probably want to add your Linux user to the `i2c` group so that you can access the `i2c` bus without being root.  The command to do this is `usermod -a -G i2c david` where `david` is the name of the user.  You will probably have to log in again after making that change.  If you get an error about permission being denied, double check that you have done this step correctly.
+You will probably want to add your Linux user to the @i2c@ group so that you can access the @i2c@ bus without being root.  The command to do this is @usermod -a -G i2c david@ where @david@ is the name of the user.  You will probably have to log in again after making that change.  If you get an error about permission being denied, double check that you have done this step correctly.
 
 h3. Wiring
 
@@ -35,7 +35,7 @@ You will need to power the MinIMU-9 and connect it to the I²C bus of your board
 
 h3. Installing minimu9-ahrs
 
-If you are using Debian or some other distribution that allows you to install `.deb` package files, I recommend installing *minimu9-ahrs* using the Debian package.  You can find the latest Debian package at "http://www.davidegrayson.com/minimu9-ahrs/debian/":http://www.davidegrayson.com/minimu9-ahrs/debian/ .  Copy the URL of the latest `.deb` file then use the `wget` utility to fetch it from the web onto your Linux board.  Then use `dpkg -i` to install it.  For example, you could run the following commands to install  a hypothetical version `VERSION`:
+If you are using Debian or some other distribution that allows you to install @.deb@ package files, I recommend installing *minimu9-ahrs* using the Debian package.  You can find the latest Debian package at "http://www.davidegrayson.com/minimu9-ahrs/debian/":http://www.davidegrayson.com/minimu9-ahrs/debian/ .  Copy the URL of the latest @.deb@ file then use the @wget@ utility to fetch it from the web onto your Linux board.  Then use @dpkg -i@ to install it.  For example, you could run the following commands to install  a hypothetical version @VERSION@:
 
 <pre><code>wget http://www.davidegrayson.com/minimu9-ahrs/debian/minimu9-ahrs_VERSION_armel.deb
 dpkg -i minimu9-ahrs_VERSION_armel.deb</code></pre>
@@ -44,7 +44,7 @@ Alternatively, you can install the program from source.  Please see README.txt i
 
 h3. Looking at raw values
 
-As a first test, you should look at the raw readings from the sensors on your IMU to make sure it is OK.  Run `minimu9-ahrs --mode raw`.  The output should look something like this:
+As a first test, you should look at the raw readings from the sensors on your IMU to make sure it is OK.  Run @minimu9-ahrs --mode raw@.  The output should look something like this:
 
 <pre>
    -138     129    -416      112      -8     228      -50      14       9
@@ -61,17 +61,17 @@ This output consists of three vectors.  From left to right they are the raw magn
 
 h3. Calibrating the magnetometer
 
-The magnetometer will need to be calibrated to create a mapping from the ellipsoid shape of raw readings to the unit sphere shape that we want the scaled readings to have.  The calibration feature for the minimu9-ahrs assumes that the shape of the raw readings will be an ellipsoid that is offset from the origin and streatched along the X, Y, and Z axes.  It cannot handle a rotated ellipsoid.  It is interesting to run `minimu9-ahrs --mode raw > output.tsv` while moving the magnetometer and then make some scatter plots of the raw magnetometer readings to see what shape the readings have.
+The magnetometer will need to be calibrated to create a mapping from the ellipsoid shape of raw readings to the unit sphere shape that we want the scaled readings to have.  The calibration feature for the minimu9-ahrs assumes that the shape of the raw readings will be an ellipsoid that is offset from the origin and streatched along the X, Y, and Z axes.  It cannot handle a rotated ellipsoid.  It is interesting to run @minimu9-ahrs --mode raw > output.tsv@ while moving the magnetometer and then make some scatter plots of the raw magnetometer readings to see what shape the readings have.
 
 The calibration is done with a 4-line shell script and a Python script.  You will need to have Python installed.  I have only tested the script with Python 2; if you have to use Python 3 it should be easy to make it work with both and you should send me a copy of the improved script.
 
-To calibrate, run `minimu9-ahrs-calirbate` and follow the on-screen instructions when they tell you to start rotating the IMU through as many different orientations as possible.  Once the data is done being read, you can stop rotating the IMU and relax for a few minutes while the Python script figures out the optimal calibration.  The calibration will be written to the file `~/.minimu9-ahrs-cal`.
+To calibrate, run @minimu9-ahrs-calirbate@ and follow the on-screen instructions when they tell you to start rotating the IMU through as many different orientations as possible.  Once the data is done being read, you can stop rotating the IMU and relax for a few minutes while the Python script figures out the optimal calibration.  The calibration will be written to the file @~/.minimu9-ahrs-cal@.
 
-The calibration file `~/.minimu9-ahrs-cal` is simply a one-line file with 6 numbers separated by spaces: minimum x, maximum x, minimum y, maximum y, minimum z, maximum z.  These numbers specify the linear mapping from the raw ellipsoid to the unit sphere.  For example, if "minimum x" is -414, it means that a magnetometer reading of -414 on the X axis will get mapped to -1.0. when the readings are scaled.
+The calibration file @~/.minimu9-ahrs-cal@ is simply a one-line file with 6 numbers separated by spaces: minimum x, maximum x, minimum y, maximum y, minimum z, maximum z.  These numbers specify the linear mapping from the raw ellipsoid to the unit sphere.  For example, if "minimum x" is -414, it means that a magnetometer reading of -414 on the X axis will get mapped to -1.0. when the readings are scaled.
 
 h3. Looking at Euler angles
 
-Run `minimu9-ahrs --output euler`.  It will print a stream of floating point numbers, nine per line.  The first three numbers are the pitch, yaw, and roll angles of the board in degrees.  All three Euler angles should be close zero when the board is oriented with the Z axis facing down and the X axis facing towards magnetic north.  From that starting point:
+Run @minimu9-ahrs --output euler@.  It will print a stream of floating point numbers, nine per line.  The first three numbers are the pitch, yaw, and roll angles of the board in degrees.  All three Euler angles should be close zero when the board is oriented with the Z axis facing down and the X axis facing towards magnetic north.  From that starting point:
 
 * A positive yaw corresponds to a rotation about the Z axis that is clockwise when viewed from above.
 * A positive pitch correspond to a rotation about the Y axis that would cause the X axis to aim higher into the sky.
@@ -83,6 +83,6 @@ Look at the Euler angle output as you turn the board and make sure that they loo
 
 h3. Visualizing the results.
 
-The direction-cosine-matrix output from `minimu9-ahrs` with no parameters can be piped into the "ahrs-visualizer":https://github.com/DavidEGrayson/ahrs-visualizer program to generate a slick three-dimensional view of the rotation.  *At this time, I cannot support ahrs-visualizer.  You will have to build it from source and figure out how to use it yourself.  You might have to read the source code.*  The command I run to launch the visualizer is something like:
+The direction-cosine-matrix output from @minimu9-ahrs@ with no parameters can be piped into the "ahrs-visualizer":https://github.com/DavidEGrayson/ahrs-visualizer program to generate a slick three-dimensional view of the rotation.  *At this time, I cannot support ahrs-visualizer.  You will have to build it from source and figure out how to use it yourself.  You might have to read the source code.*  The command I run to launch the visualizer is something like:
 
 <pre><code>cd ~/ahrs-visualizer; minimu9-ahrs | ./ahrs-visualizer</code></pre>
