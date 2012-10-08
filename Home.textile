@@ -79,7 +79,7 @@ Run @minimu9-ahrs --output euler@.  It will print a stream of floating-point num
 
 The way you should think about it is that board starts in the neutral position, then the yaw rotation is applied, then the pitch rotation is applied, and then the roll rotation is applied to get the board to its final position.
 
-Look at the Euler angle output as you turn the board and make sure that they look good.
+Look at the Euler angle output as you turn the board and make sure that it looks good.
 
 h2. Visualizing the orientation
 
