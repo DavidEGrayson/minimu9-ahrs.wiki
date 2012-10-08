@@ -71,7 +71,7 @@ The calibration file @~/.minimu9-ahrs-cal@ is simply a one-line file with 6 numb
 
 h3. Looking at Euler angles
 
-Run @minimu9-ahrs --output euler@.  It will print a stream of floating point numbers, nine per line.  The first three numbers are the pitch, yaw, and roll angles of the board in degrees.  All three Euler angles should be close zero when the board is oriented with the Z axis facing down and the X axis facing towards magnetic north.  From that starting point:
+Run @minimu9-ahrs --output euler@.  It will print a stream of floating-point numbers, nine per line.  The first three numbers are the pitch, yaw, and roll angles of the board in degrees.  All three Euler angles should be close zero when the board is oriented with the Z axis facing down and the X axis facing towards magnetic north.  From that starting point:
 
 * A positive yaw corresponds to a rotation about the Z axis that is clockwise when viewed from above.
 * A positive pitch correspond to a rotation about the Y axis that would cause the X axis to aim higher into the sky.
