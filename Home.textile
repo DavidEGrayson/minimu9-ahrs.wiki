@@ -81,7 +81,7 @@ The way you should think about it is that board starts in the neutral position, 
 
 Look at the Euler angle output as you turn the board and make sure that they look good.
 
-h3. Visualizing the results.
+h2. Visualizing the orientation
 
 The direction-cosine-matrix output from @minimu9-ahrs@ with no parameters can be piped into the "ahrs-visualizer":https://github.com/DavidEGrayson/ahrs-visualizer program to generate a slick three-dimensional view of the rotation.  *At this time, I cannot support ahrs-visualizer.  You will have to build it from source and figure out how to use it yourself.  You might have to read the source code.*  The command I run to launch the visualizer is something like:
 
