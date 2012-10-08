@@ -69,4 +69,20 @@ To calibrate, run `minimu9-ahrs-calirbate` and follow the on-screen instructions
 
 The calibration file `~/.minimu9-ahrs-cal` is simply a one-line file with 6 numbers separated by spaces: minimum x, maximum x, minimum y, maximum y, minimum z, maximum z.  These numbers specify the linear mapping from the raw ellipsoid to the unit sphere.  For example, if "minimum x" is -414, it means that a magnetometer reading of -414 on the X axis will get mapped to -1.0. when the readings are scaled.
 
-h3. 
+h3. Looking at Euler angles
+
+Run `minimu9-ahrs --output euler`.  It will print a stream of floating point numbers, nine per line.  The first three numbers are the pitch, yaw, and roll angles of the board in degrees.  All three Euler angles should be close zero when the board is oriented with the Z axis facing down and the X axis facing towards magnetic north.  From that starting point:
+
+* A positive yaw corresponds to a rotation about the Z axis that is clockwise when viewed from above.
+* A positive pitch correspond to a rotation about the Y axis that would cause the X axis to aim higher into the sky.
+* A positive roll would correspond to a counter-clockwise rotation about the X axis.
+
+The way you should think about it is that board starts in the neutral position, then the yaw rotation is applied, then the pitch rotation is applied, and then the roll rotation is applied to get the board to its final position.
+
+Look at the Euler angle output as you turn the board and make sure that they look good.
+
+h3. Visualizing the results.
+
+The direction-cosine-matrix output from `minimu9-ahrs` with no parameters can be piped into the "ahrs-visualizer":https://github.com/DavidEGrayson/ahrs-visualizer program to generate a slick three-dimensional view of the rotation.  At this time, I cannot support the `ahrs-visualizer` program.  You will have to build it from source and figure out how to use it yourself.  The command I run to launch the visualizer is something like:
+
+<pre><code>cd ~/ahrs-visualizer; minimu9-ahrs | ./ahrs-visualizer</code></pre>
