@@ -55,9 +55,9 @@ As a first test, you should look at the raw readings from the sensors on your IM
    -137     130    -421      120     -12     220      -56      20      14
 </pre>
 
-This output consists of three vectors.  From left to right they are the raw magnetometer reading, the raw accelerometer reading, and the raw gyro reading.  Each vector consists of three integers, in X-Y-Z order.  You should turn the device and make sure that the raw readings change correspondingly.  For example, when the X axis of the board is pointing straight up, the acceleromter's X reading (the 4th number on each line) should be positive and the other two components of the acceleration should be close to zero.
-
 *Yes, there will be noise in all the readings, even if your IMU is not moving at all.*  That is totally normal for almost any kind of sensor.
+
+This output consists of three vectors.  From left to right they are the raw magnetometer reading, the raw accelerometer reading, and the raw gyro reading.  Each vector consists of three integers, in X-Y-Z order.  You should turn the device and make sure that the raw readings change correspondingly.  For example, when the X axis of the board is pointing straight up, the acceleromter's X reading (the 4th number on each line) should be positive and the other two components of the acceleration should be close to zero.
 
 h3. Calibrating the magnetometer
 
