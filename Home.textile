@@ -21,7 +21,7 @@ If this information doesn't work for you, please search Google for tips about ho
 
 h3. Device permissions
 
-You will probably want to add your Linux user to the @i2c@ group so that you can access the @i2c@ bus without being root.  The command to do this is @sudo usermod -a -G i2c david@ where @david@ is the name of the user.  You will probably have to log in again after making that change.  If you get an error about permission being denied, double check that you have done this step correctly.
+You will probably want to add your Linux user to the @i2c@ group so that you can access the I²C bus without being root.  The command to do this is @sudo usermod -a -G i2c david@ where @david@ is the name of the user.  You will probably have to log in again after making that change.  If you get an error about permission being denied, double check that you have done this step correctly.
 
 h3. Wiring
 
