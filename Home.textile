@@ -98,4 +98,4 @@ h2. Visualizing the orientation
 
 The direction-cosine-matrix output from @minimu9-ahrs@ with no parameters can be piped into the "ahrs-visualizer":https://github.com/DavidEGrayson/ahrs-visualizer program to generate a slick three-dimensional view of the rotation.  The command I run to launch the visualizer is something like:
 
-<pre><code>cd ~/ahrs-visualizer; minimu9-ahrs | ./ahrs-visualizer</code></pre>
+<pre><code>minimu9-ahrs | ahrs-visualizer</code></pre>
