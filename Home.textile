@@ -25,6 +25,10 @@ h3. Device permissions
 
 You will probably want to add your Linux user to the @i2c@ group so that you can access the I²C bus without being root.  The command to do this is @sudo usermod -a -G i2c david@ where @david@ is the name of the user.  You will probably have to log in again after making that change.  If you get an error about permission being denied, double check that you have done this step correctly.
 
+h3. Soldering
+
+The MinIMU-9 comes with male header pins and you will need to solder these into the board in order to make a solid connection.
+
 h3. Wiring
 
 You will need to power the MinIMU-9 and connect it to the I²C bus of your board.  The correct connections for the Raspberry Pi are listed below:
@@ -34,6 +38,8 @@ You will need to power the MinIMU-9 and connect it to the I²C bus of your board
 | 3V3 Power    |     3V  |
 | GPIO 0 (SDA) |     SDA |
 | GPIO 1 (SCL) |     SCL |
+
+To make these connections, you will need four female-female jumper wires designed for 0.1"-spaced pins.  Pololu's "Female-Female Premium Jumper Wires":http://www.pololu.com/catalog/category/66 will work well.
 
 h3. Installing minimu9-ahrs
 
