@@ -8,6 +8,7 @@ If you are an embedded Linux expert, the only getting-started instructions you w
 * Power the MinIMU-9 and hook it up to your board.
 * Install the latest "minimu9-ahrs Debian package":http://www.davidegrayson.com/minimu9-ahrs/debian/ or compile minimu9-ahrs from source.
 * Calibrate the magnetometer by running @minimu9-ahrs-calibrate@ and turning the board in all directions.
+* Run @man minimu9-ahrs@.
 
 h2. Getting started
 
