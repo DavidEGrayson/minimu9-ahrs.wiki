@@ -49,7 +49,7 @@ If you are using Debian or some other distribution that allows you to install @.
 <pre><code>wget http://www.davidegrayson.com/minimu9-ahrs/debian/minimu9-ahrs_VERSION_armel.deb
 dpkg -i minimu9-ahrs_VERSION_armel.deb</code></pre>
 
-Alternatively, you can install the program from source.  Please see @README.txt@ in the source code repository for help.
+Alternatively, you can install the program from source.  Please see @README.textile@ in the source code repository for help.
 
 h3. Looking at raw values
 
