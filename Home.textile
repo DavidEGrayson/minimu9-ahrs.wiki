@@ -49,7 +49,7 @@ You will need four female-female jumper wires designed for 0.1"-spaced pins.  Po
 
 h3. Installing minimu9-ahrs
 
-If you are using Debian or some other distribution that allows you to install @.deb@ package files, and you are using the older armel architecture (as opposed to armhf), I recommend installing minimu9-ahrs using the Debian package.  You can find the latest Debian package at "http://www.davidegrayson.com/minimu9-ahrs/debian/":http://www.davidegrayson.com/minimu9-ahrs/debian/ .  Copy the URL of the latest @minimu9-ahrs_*.deb@ file, use the @wget@ utility to fetch it from the web onto your Linux board, and then use @dpkg -i@ to install it.  For example, you could run the following commands to install  a hypothetical version _VERSION_:
+If you are using Debian or some other distribution that allows you to install @.deb@ package files, and you are using the armel EABI (as opposed to armhf), I recommend installing minimu9-ahrs using the Debian package.  You can find the latest Debian package at "http://www.davidegrayson.com/minimu9-ahrs/debian/":http://www.davidegrayson.com/minimu9-ahrs/debian/ .  Copy the URL of the latest @minimu9-ahrs_*.deb@ file, use the @wget@ utility to fetch it from the web onto your Linux board, and then use @dpkg -i@ to install it.  For example, you could run the following commands to install  a hypothetical version _VERSION_:
 
 <pre><code>wget http://www.davidegrayson.com/minimu9-ahrs/debian/minimu9-ahrs_VERSION_armel.deb
 dpkg -i minimu9-ahrs_VERSION_armel.deb</code></pre>
