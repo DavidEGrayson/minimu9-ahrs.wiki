@@ -18,7 +18,11 @@ First, you need to make sure your system supports I²C.  Try typing @ls /dev/i2c
 
 On a *Raspberry Pi running Debian*, the I²C support is provided by a module named @i2c_dev@.  If this module is available, you can load it into the kernel by running @sudo modprobe i2c_dev@.  Once you get this working, you will probably want this module to load automatically on boot, so you will need to add it to the list in @/etc/modules@.
 
-If this information doesn't work for you, please search Google for tips about how to enable I²C for your particular board and your particular Linux distribution.  When you find the answer, please add information to this wiki page to help other people in your situation.  One good source for how to configure your Pi for I²C is at "Adafruit":http://learn.adafruit.com/adafruit-16-channel-servo-driver-with-raspberry-pi/configuring-your-pi-for-i2c/.
+If this information doesn't work for you, please search Google for tips about how to enable I²C for your particular board and your particular Linux distribution.  When you find the answer, please add information to this wiki page to help other people in your situation.
+
+One good source for how to configure your Pi for I²C is at "Adafruit":http://learn.adafruit.com/adafruit-16-channel-servo-driver-with-raspberry-pi/configuring-your-pi-for-i2c/.
+
+Another great overview on connecting to the MinIMU-9 V2 is "Mark's space dot com":http://marks-space.com/2013/04/29/guide-to-interfacing-a-gyro-and-accelerometer-with-a-raspberry-pi/.
 
 The default I²C bus used by this program is @/dev/i2c-0@.  If you want to use a different bus then you will need to provide the @-b DEVNAME@ option to both @minimu9-ahrs@ and @minimu9-ahrs-calibrate@ in the later steps.
 
