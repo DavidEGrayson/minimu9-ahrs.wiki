@@ -1,17 +1,5 @@
 *minimu9-ahrs* is a program for reading data from the "Pololu MinIMU-9":http://www.pololu.com/catalog/product/1268 (all versions) over I²C.  It can output the raw sensor data from the magnetometor, accelerometer, and gyro or it can use that raw data to compute the orientation of the IMU.  This program was designed and tested on the "Raspberry Pi":http://www.raspberrypi.org, but it will probably work on any embedded Linux board that supports I²C with a device named @/dev/i2c-0@.  A Debian package is available for easy installation and the "minimu9-ahrs source code":https://github.com/DavidEGrayson/minimu9-ahrs is on github.
 
-h2. Design goals
-
-When I made this program, I had several goals in mind.
-
-First of all, this AHRS isn't just for model planes.  I wanted it to be generally useful, so I wanted to avoid making any assumptions about what orientation the IMU is in.  Therefore, I wanted to use an algorithm that treats all three axes (X, Y, and Z) equally.  I looked at existing algorithms that stored the current state as a Direction Cosine Matrix (DCM) and found that when they normalized the DCM, they usually treated one axis specially.  For an example of this problem, see the algorithm presented in the "Renormalization" section of "Direction Cosine Matrix IMU: Theory":http://gentlenav.googlecode.com/files/DCMDraft2.pdf by William Premerlani and Paul Bizard.  I decided to use a quaternion instead of a DCM to store the internal state because normalizing a quaternion is straightforward and treats all axes equally.
-
-Secondly, I wanted to have "gyro only" and "compass only" modes as a tool for teaching people about how IMUs work and also to help troubleshoot systems where one of those components might be acting incorrectly.  Therefore, I designed the program to have different sensor fusion algorithms in it and you can easily pick one at runtime with a command-line parameter.
-
-Third, I wanted it to be easy to integrate the output of the program into a larger system.  That's why I send the output as numbers to the standard output pipe and provide several different output formats.
-
-And finally, I wanted the code to have all the usual attributes that good code has.  Short functions, small classes, and avoiding lots of magic numbers and global variables are some of the things I had in mind.
-
 h2. Getting started for experts
 
 If you are an embedded Linux expert, the only getting-started instructions you will need are:
@@ -118,6 +106,18 @@ For more information about @minimu9-ahrs@, including all the options it supports
 h2. Visualizing the orientation
 
 The direction-cosine-matrix output from @minimu9-ahrs@ with no parameters can be piped into the "ahrs-visualizer":https://github.com/DavidEGrayson/ahrs-visualizer program to generate a slick three-dimensional view of the rotation.  For more information, see the "ahrs-visualizer tutorial":https://github.com/DavidEGrayson/ahrs-visualizer/wiki/Home
+
+h2. Design goals
+
+When I made this program, I had several goals in mind.
+
+First of all, this AHRS isn't just for model planes.  I wanted it to be generally useful, so I wanted to avoid making any assumptions about what orientation the IMU is in.  Therefore, I wanted to use an algorithm that treats all three axes (X, Y, and Z) equally.  I looked at existing algorithms that stored the current state as a Direction Cosine Matrix (DCM) and found that when they normalized the DCM, they usually treated one axis specially.  For an example of this problem, see the algorithm presented in the "Renormalization" section of "Direction Cosine Matrix IMU: Theory":http://gentlenav.googlecode.com/files/DCMDraft2.pdf by William Premerlani and Paul Bizard.  I decided to use a quaternion instead of a DCM to store the internal state because normalizing a quaternion is straightforward and treats all axes equally.
+
+Secondly, I wanted to have "gyro only" and "compass only" modes as a tool for teaching people about how IMUs work and also to help troubleshoot systems where one of those components might be acting incorrectly.  Therefore, I designed the program to have different sensor fusion algorithms in it and you can easily pick one at runtime with a command-line parameter.
+
+Third, I wanted it to be easy to integrate the output of the program into a larger system.  That's why I send the output as numbers to the standard output pipe and provide several different output formats.
+
+And finally, I wanted the code to have all the usual attributes that good code has.  Short functions, small classes, and avoiding lots of magic numbers and global variables are some of the things I had in mind.
 
 h2. Related projects
 
