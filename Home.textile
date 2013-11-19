@@ -10,7 +10,7 @@ Secondly, I wanted to have "gyro only" and "compass only" modes as a tool for te
 
 Third, I wanted it to be easy to integrate the output of the program into a larger system.  That's why I send the output as numbers to the standard output pipe and provide several different output formats.
 
-And finally, I wanted the code to have all the usual attributes that good code has.  Short method, small classes, avoiding lots of magic numbers and global variables, are some of the things I had in mind.
+And finally, I wanted the code to have all the usual attributes that good code has.  Short functions, small classes, and avoiding lots of magic numbers and global variables are some of the things I had in mind.
 
 h2. Getting started for experts
 
