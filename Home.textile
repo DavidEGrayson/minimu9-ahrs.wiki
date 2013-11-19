@@ -118,3 +118,7 @@ For more information about @minimu9-ahrs@, including all the options it supports
 h2. Visualizing the orientation
 
 The direction-cosine-matrix output from @minimu9-ahrs@ with no parameters can be piped into the "ahrs-visualizer":https://github.com/DavidEGrayson/ahrs-visualizer program to generate a slick three-dimensional view of the rotation.  For more information, see the "ahrs-visualizer tutorial":https://github.com/DavidEGrayson/ahrs-visualizer/wiki/Home
+
+h2. Related Projects
+
+Want to run this code on an Arduino?  Check out the "Quaternion based AHRS using AltIMU-10 & Arduino":http://www.camelsoftware.com/firetail/blog/uncategorized/quaternion-based-ahrs-using-altimu-10-arduino/ by Camel Software, which is based on minimu9-ahrs.
