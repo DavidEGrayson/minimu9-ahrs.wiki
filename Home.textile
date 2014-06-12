@@ -24,10 +24,6 @@ One good source for how to configure your Pi for I²C is at "Adafruit":http://le
 
 Another overview on connecting to the MinIMU-9 v2 is at "OzzMaker.com":http://ozzmaker.com/2013/04/29/guide-to-interfacing-a-gyro-and-accelerometer-with-a-raspberry-pi/.
 
-The default I²C bus used by this program is @/dev/i2c-0@.  If you want to use a different bus then you will need to provide the @-b DEVNAME@ option to both @minimu9-ahrs@ and @minimu9-ahrs-calibrate@ in the later steps.
-
-On an early Raspberry Pi with 256 MB of memory, you can omit the @-b@ option.  On a later Raspberry Pi with 512 MB of memory, the exposed I²C port was changed to from port 0 to 1, so you will need to use @-b /dev/i2c-1@.
-
 h3. Device permissions
 
 After enabling the I²C devices, you should set them up so that your user can have permission to access them.  That way, you won't have to run sudo.  The recommended way to do that is described below:
@@ -64,6 +60,24 @@ Below is a picture showing how to make those connections:
 
 
 You will need four female-female jumper wires designed for 0.1"-spaced pins.  Pololu's "Female-Female Premium Jumper Wires":http://www.pololu.com/catalog/category/66 work well.
+
+h3. Determine which bus to use
+
+The default I²C bus used by this program is @/dev/i2c-0@.  If you want to use a different bus then you will need to provide the @-b DEVNAME@ option to both @minimu9-ahrs@ and @minimu9-ahrs-calibrate@ in the later steps.
+
+On an early Raspberry Pi with 256 MB of memory, you can omit the @-b@ option.  On a later Raspberry Pi with 512 MB of memory, the exposed I²C port was changed to from port 0 to 1, so you will need to use @-b /dev/i2c-1@.
+
+If you are not sure which bus to use, you could try running @i2cdetect@ on each available bus as described below.
+
+h3. Checking your setup
+
+After you have enabled I²C, given yourself the proper permissions, soldered the MinIMU-9, and connected it to the Raspberry Pi, you should check your setup by running @i2cdetect@.  Try running @i2cdetect -y _N_@, where @N@ is the number of the I²C bus you want to use (typically 1 or 0).  The output should look like "this":https://gist.github.com/DavidEGrayson/2f0531a149d964574565.  The exact output will depend on the type of IMU you are using, but the important thing is that a the body of the printed table should contain two or three HEX numbers, representing the addresses of I²C devices that were detected on the bus.
+
+If you do not see two or three hex numbers in the body of the table, then make sure your soldering and wiring are correct and try selecting a different bus by changing the @-y@ argument.
+
+If you get a Permission denied error, make sure you have configured the device permissions properly as described above.
+
+If you get a "No such file or directory" error referring to your I²C, make sure that you have properly enabled I²C as described above. 
 
 h3. Installing minimu9-ahrs
 
