@@ -32,7 +32,7 @@ h3. Device permissions
 
 After enabling the I²C devices, you should set them up so that your user can have permission to access them.  That way, you won't have to run sudo.  The recommended way to do that is described below:
 
-First, run @groups@ to see what groups your user belongs to.  If @i2c@ is on the list, then that is good.  If you are not on the @i2c@ group, then you should add yourself to it by running @sudo usermod -a -G i2c `whoami`@, logging out, and then logging in again.
+First, run @groups@ to see what groups your user belongs to.  If @i2c@ is on the list, then that is good.  If you are not on the @i2c@ group, then you should add yourself to it by running @sudo usermod -a -G i2c `whoami`@, logging out, and then logging in again.  If your system does not have an @i2c@ group, you can create one or use a different group like @plugdev@.
 
 Next, run @ls -l /dev/i2c*@ to make sure that your I²C devices have their group set to @i2c@.  The group name is shown in the fourth column, and will usually be @root@ or @i2c@.  If the devices are not in the @i2c@ group, then you should fix that by making a file called @/etc/udev.d/rules.d/i2c.rules@ with the following line in it:
 
