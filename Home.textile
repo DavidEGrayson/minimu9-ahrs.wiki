@@ -61,11 +61,11 @@ Below is a picture showing how to make those connections:
 
 You will need four female-female jumper wires designed for 0.1"-spaced pins.  Pololu's "Female-Female Premium Jumper Wires":http://www.pololu.com/catalog/category/66 work well.
 
-h3. Determine which bus to use
+h3. Determining which bus to use
 
 The default I²C bus used by this program is @/dev/i2c-0@.  If you want to use a different bus then you will need to provide the @-b DEVNAME@ option to both @minimu9-ahrs@ and @minimu9-ahrs-calibrate@ in the later steps.
 
-On an early Raspberry Pi with 256 MB of memory, you can omit the @-b@ option.  On a later Raspberry Pi with 512 MB of memory, the exposed I²C port was changed to from port 0 to 1, so you will need to use @-b /dev/i2c-1@.
+On an early Raspberry Pi with 256 MB of memory, you can omit the @-b@ option to use @/dev/i2c-0@.  On a later Raspberry Pi with 512 MB of memory, the exposed I²C bus is bus 1 instead of bus 0, so you will need to use @-b /dev/i2c-1@.
 
 If you are not sure which bus to use, you could try running @i2cdetect@ on each available bus as described below.
 
