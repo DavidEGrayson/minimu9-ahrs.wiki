@@ -50,7 +50,7 @@ You will need to power the MinIMU-9 and connect it to the I²C bus of your board
 
 |_. Raspberry Pi pin |_. MinIMU-9 pin |
 | GND          |     GND |
-| 3V3 Power    |     3V  |
+| 3V3 Power    |     VDD |
 | GPIO 0 (SDA) |     SDA |
 | GPIO 1 (SCL) |     SCL |
 
