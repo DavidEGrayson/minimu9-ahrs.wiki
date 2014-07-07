@@ -149,5 +149,6 @@ And finally, I wanted the code to have all the usual attributes that good code h
 
 h2. Related projects
 
+* "Pololu MinIMU-9 Step-by-Step":http://www.nacionale.com/2014/06/pololu-minimu9-step-by-step/, an alternative tutorial by Mike Kim that explains how to use minimu9-ahrs and ahrs-visualizer.
 * Want to run this code on an Arduino?  Check out the "Quaternion based AHRS using AltIMU-10 & Arduino":http://www.camelsoftware.com/firetail/blog/uncategorized/quaternion-based-ahrs-using-altimu-10-arduino/ by Camel Software, which is based on minimu9-ahrs.
 * "RTIMULib":https://github.com/richards-tech/RTIMULib is another project that works with the MinIMU-9 and the Raspberry Pi.
