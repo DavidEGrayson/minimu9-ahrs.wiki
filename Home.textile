@@ -86,6 +86,8 @@ If you are using Debian or some other distribution that allows you to install @.
 <pre><code>wget http://www.davidegrayson.com/minimu9-ahrs/debian/minimu9-ahrs_VERSION_armhf.deb
 dpkg -i minimu9-ahrs_VERSION_armhf.deb</code></pre>
 
+(When you run the two commands above, you should replace _VERSION_ with the actual version number you are trying to install, such as 1.2.3-4.  I did not want to write real version numbers on this page because I might forget to update the page when I release a new version.)
+
 Alternatively, you can install the program from source.  Please see @README.textile@ in the source code repository for help.
 
 h3. Looking at raw values
