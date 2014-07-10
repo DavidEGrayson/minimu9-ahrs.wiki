@@ -38,3 +38,5 @@ dpkg -L minimu9-ahrs
 ```
 scp minimu9-ahrs_2.0.0* davidegrayson:minimu9-ahrs/debian/
 ```
+
+This makes it available at http://www.davidegrayson.com/minimu9-ahrs/debian/.
