@@ -7,7 +7,9 @@ This page is about how to make the Debian package (.deb) file.  It is mainly jus
 
 ## Prerequisites
 
-* sudo apt-get install build-essential devscripts debhelper
+```
+sudo apt-get install build-essential devscripts debhelper
+```
 
 ## Build the package
 
