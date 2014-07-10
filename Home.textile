@@ -6,7 +6,7 @@ If you are an embedded Linux expert, the only getting-started instructions you w
 
 * Make an I²C bus device such as @/dev/i2c-0@ available.
 * Power the MinIMU-9 and hook it up to your board.
-* Install the latest "minimu9-ahrs Debian package":http://www.davidegrayson.com/minimu9-ahrs/debian/ or compile minimu9-ahrs from source.  Sorry, only armel packages are available.
+* Install the latest "minimu9-ahrs Debian package":http://www.davidegrayson.com/minimu9-ahrs/debian/ or compile minimu9-ahrs from source.  Sorry, only *armhf* packages are available for the latest version.
 * Calibrate the magnetometer by running @minimu9-ahrs-calibrate@ and turning the board in all directions.
 * Run @man minimu9-ahrs@.
 
@@ -54,7 +54,7 @@ You will need to power the MinIMU-9 and connect it to the I²C bus of your board
 | GPIO 0 (SDA) |     SDA |
 | GPIO 1 (SCL) |     SCL |
 
-Below is a picture showing how to make those connections:
+Below is a picture with a MinIMU-9 v2 showing how to make those connections:
 
 !http://www.davidegrayson.com/minimu9-ahrs/wiring_560px.jpg!:http://www.davidegrayson.com/minimu9-ahrs/wiring.jpg
 
@@ -65,7 +65,7 @@ h3. Determining which bus to use
 
 The default I²C bus used by this program is @/dev/i2c-0@.  If you want to use a different bus then you will need to provide the @-b DEVNAME@ option to both @minimu9-ahrs@ and @minimu9-ahrs-calibrate@ in the later steps.
 
-On an early Raspberry Pi with 256 MB of memory, you can omit the @-b@ option to use @/dev/i2c-0@.  On a later Raspberry Pi with 512 MB of memory, the exposed I²C bus is bus 1 instead of bus 0, so you will need to use @-b /dev/i2c-1@.
+On an early Raspberry Pi with 256 MB of memory, you can omit the @-b@ option to use @/dev/i2c-0@.  On a later Raspberry Pi with 512 MB of memory, the exposed I²C bus is bus 1 instead of bus 0, so you will need to use @-b /dev/i2c-1@ whenever you run minimu9-ahrs.
 
 If you are not sure which bus to use, you could try running @i2cdetect@ on each available bus as described below.
 
@@ -75,16 +75,16 @@ After you have enabled I²C, given yourself the proper permissions, soldered the
 
 If you do not see two or three hex numbers in the body of the table, then make sure your soldering and wiring are correct and try selecting a different bus by changing the @-y@ argument.
 
-If you get a Permission denied error, make sure you have configured the device permissions properly as described above.
+If you get a permission denied error, make sure you have configured the device permissions properly as described above.
 
 If you get a "No such file or directory" error referring to your I²C device, make sure that you have properly enabled I²C as described above. 
 
 h3. Installing minimu9-ahrs
 
-If you are using Debian or some other distribution that allows you to install @.deb@ package files, and you are using the armel EABI (as opposed to armhf), I recommend installing minimu9-ahrs using the Debian package.  You can find the latest Debian package at "http://www.davidegrayson.com/minimu9-ahrs/debian/":http://www.davidegrayson.com/minimu9-ahrs/debian/ .  Copy the URL of the latest @minimu9-ahrs_*.deb@ file, use the @wget@ utility to fetch it from the web onto your Linux board, and then use @dpkg -i@ to install it.  For example, you could run the following commands to install  a hypothetical version _VERSION_:
+If you are using Debian or some other distribution that allows you to install @.deb@ package files, and you are using the armhf EABI (as opposed to armel), I recommend installing minimu9-ahrs using the Debian package.  You can find the latest Debian package at "http://www.davidegrayson.com/minimu9-ahrs/debian/":http://www.davidegrayson.com/minimu9-ahrs/debian/ .  Copy the URL of the latest @minimu9-ahrs_*.deb@ file, use the @wget@ utility to fetch it from the web onto your Linux board, and then use @dpkg -i@ to install it.  For example, you could run the following commands to install a hypothetical version _VERSION_:
 
-<pre><code>wget http://www.davidegrayson.com/minimu9-ahrs/debian/minimu9-ahrs_VERSION_armel.deb
-dpkg -i minimu9-ahrs_VERSION_armel.deb</code></pre>
+<pre><code>wget http://www.davidegrayson.com/minimu9-ahrs/debian/minimu9-ahrs_VERSION_armhf.deb
+dpkg -i minimu9-ahrs_VERSION_armhf.deb</code></pre>
 
 Alternatively, you can install the program from source.  Please see @README.textile@ in the source code repository for help.
 
