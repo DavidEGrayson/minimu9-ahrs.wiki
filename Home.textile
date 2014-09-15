@@ -73,7 +73,7 @@ h3. Checking your setup
 
 After you have enabled I²C, given yourself the proper permissions, soldered the MinIMU-9, and connected it to the Raspberry Pi, you should check your setup by running @i2cdetect@.  Try running @i2cdetect -y N@, where @N@ is the number of the I²C bus you want to use (typically 1 or 0).  The output should look similar to "this":https://gist.github.com/DavidEGrayson/2f0531a149d964574565.  The exact output will depend on the type of IMU you are using, but the important thing is that the body of the printed table should contain two or three hex numbers, representing the addresses of I²C devices that were detected on the bus.
 
-If the `i2cdetect` command is not recognized, run `sudo apt-get install i2c-tools` to install it.
+If the @i2cdetect@ command is not recognized, run @sudo apt-get install i2c-tools@ to install it.
 
 If you do not see two or three hex numbers in the body of the table, then make sure your soldering and wiring are correct and try selecting a different bus by changing the @-y@ argument.
 
