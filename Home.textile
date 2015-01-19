@@ -75,7 +75,7 @@ After you have enabled I²C, given yourself the proper permissions, soldered the
 
 If the @i2cdetect@ command is not recognized, you should install the @i2c-tools@ package.  On Raspbian, you can run @sudo apt-get install i2c-tools@ to install it.
 
-If you do not see two or three hex numbers in the body of the table, then make sure your soldering and wiring are correct and try selecting a different bus by changing the @-y@ argument.
+If you do not see two or three hex numbers in the body of the table, then make sure your soldering and wiring are correct and try selecting a different bus by changing the bus number argument @N@.
 
 If you get a permission denied error, make sure you have configured the device permissions properly as described above.
 
