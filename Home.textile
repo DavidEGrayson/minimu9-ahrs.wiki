@@ -65,7 +65,7 @@ h3. Determining which bus to use
 
 The default I²C bus used by this program is @/dev/i2c-0@.  If you want to use a different bus then you will need to provide the @-b DEVNAME@ option to both @minimu9-ahrs@ and @minimu9-ahrs-calibrate@ in the later steps.
 
-On an early Raspberry Pi with 256 MB of memory, you can omit the @-b@ option to use @/dev/i2c-0@.  On a later Raspberry Pi with 512 MB of memory, the exposed I²C bus is bus 1 instead of bus 0, so you will need to use @-b /dev/i2c-1@ whenever you run minimu9-ahrs.
+For most Raspberry Pis, the exposed I²C bus is bus 1 instead of bus 0, so you will need to use @-b /dev/i2c-1@ whenever you run minimu9-ahrs.  However, on an early Raspberry Pi with 256 MB of memory, you should omit the @-b@ option to use @/dev/i2c-0@.
 
 If you are not sure which bus to use, you could try running @i2cdetect@ on each available bus as described below.
 
