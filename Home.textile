@@ -16,7 +16,7 @@ h3. Enabling I²C
 
 First, you need to make sure your system supports I²C.  Try typing @ls /dev/i2c*@: if you don't see a device there named something like @/dev/i2c-0@ then your I²C is not enabled properly.
 
-On a *Raspberry Pi running Raspbian*, the I²C support is provided by kernel modules named @i2c-bcm2708@ and @i2c-dev@.  You can load the modules into the kernel by running @sudo modprobe i2c-dev && sudo modprobe i2c-bcm2708@.  After loading the modules, you should see @/dev/i2c-0@ and @/dev/i2c-1@.  Once you get this working, you will probably want the modules to load automatically on boot, so you will need to add them to the list in @/etc/modules@.
+On a *Raspberry Pi running Raspbian*, the I²C support is provided by kernel modules named @i2c-bcm2708@ and @i2c-dev@.  You should add these modules to the list in @/etc/modules@ so they get loaded automatically when you boot up.  You should also add the lines @dtparam=i2c1=on@ and @dtparam=i2c_arm=on@ to @/boot/config.txt@ to enable the Raspberry Pi's I2C interfaces.  After making these changes, reboot.  If you run @lsmod | grep i2c@ you should see the modules mentioned above, which means they were successfully loaded into the kernel.  If you run @ls /dev/i2c*@ you should see at least one entry for your board's I²C master interface.
 
 If this information doesn't work for you, please search Google for tips about how to enable I²C for your particular board and your particular Linux distribution.  When you find the answer, please add information to this wiki page to help other people in your situation.
 
